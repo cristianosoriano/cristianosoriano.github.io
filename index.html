@@ -11,22 +11,56 @@
       box-sizing: border-box;
     }
     body {
-      background-color: #000000;
+      background-color: #0d0d0d;
       display: flex;
       justify-content: center;
       align-items: center;
       min-height: 100vh;
-      padding: 20px;
+      overflow: hidden;
     }
     img {
-      max-width: 100%;
+      max-width: 90vw;
       max-height: 90vh;
+      width: auto;
       height: auto;
-      display: block;
+      cursor: pointer;
+      border-radius: 4px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      transition: opacity 0.25s ease, transform 0.2s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    img:hover {
+      transform: scale(1.01);
     }
   </style>
 </head>
 <body>
-  <img src="thebeachcover.jpg" alt="Cristiano Soriano">
+
+  <img id="cover" src="thebeachcover.jpg" alt="Novel Cover">
+
+  <script>
+    const covers = [
+      "thebeachcover.jpg",
+      "thecallcover.jpg",
+      "themonestircover.jpg",
+      "badnamecover.jpg",
+      "thevalleycover.jpg"
+    ];
+
+    let currentIndex = 0;
+    const imgElement = document.getElementById("cover");
+
+    imgElement.addEventListener("click", () => {
+      imgElement.style.opacity = 0;
+
+      setTimeout(() => {
+        currentIndex = (currentIndex + 1) % covers.length;
+        imgElement.src = covers[currentIndex];
+        imgElement.style.opacity = 1;
+      }, 250);
+    });
+  </script>
+
 </body>
 </html>
